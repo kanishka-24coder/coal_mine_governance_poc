@@ -15,6 +15,9 @@ data/*.db-journal
 data/*.db-wal
 data/*.db-shm
 
+# Trained ML pickle (auto-trained per environment to avoid sklearn/Python ABI mismatches)
+models/*.joblib
+
 # Secrets & local config
 .env
 .streamlit/secrets.toml

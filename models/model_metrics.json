@@ -1,7 +1,8 @@
 {
   "model_type": "RandomForest (Classifier + Regressor)",
   "data_source": "Synthetic domain-informed historical dataset",
-  "trained_at": "2026-12-26 07:40:07 UTC",
+  "sklearn_version": "1.9.0",
+  "trained_at": "2026-12-26 07:56:44 UTC",
   "n_samples": 1200,
   "train_size": 960,
   "test_size": 240,

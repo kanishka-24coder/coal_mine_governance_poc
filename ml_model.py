@@ -15,6 +15,7 @@ from pathlib import Path
 import joblib
 import numpy as np
 import pandas as pd
+import sklearn
 from sklearn.ensemble import RandomForestClassifier, RandomForestRegressor
 from sklearn.metrics import accuracy_score, confusion_matrix, f1_score, mean_absolute_error, r2_score
 from sklearn.model_selection import train_test_split
@@ -182,6 +183,7 @@ def train_and_save_model(n_samples: int = 1200, random_state: int = 42) -> dict:
     metrics = {
         "model_type": "RandomForest (Classifier + Regressor)",
         "data_source": "Synthetic domain-informed historical dataset",
+        "sklearn_version": sklearn.__version__,
         "trained_at": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC"),
         "n_samples": int(n_samples),
         "train_size": int(len(X_train)),
@@ -211,14 +213,28 @@ def train_and_save_model(n_samples: int = 1200, random_state: int = 42) -> dict:
 
 
 def load_model_bundle() -> tuple[dict, dict]:
-    """Load persisted model and metrics, training automatically if absent."""
-    if not MODEL_PATH.exists() or not METRICS_PATH.exists():
-        metrics = train_and_save_model()
-        bundle = joblib.load(MODEL_PATH)
-        return bundle, metrics
+    """Load persisted model and metrics, retraining if missing or incompatible."""
+    needs_retrain = not MODEL_PATH.exists() or not METRICS_PATH.exists()
+    metrics: dict | None = None
 
+    if not needs_retrain:
+        try:
+            metrics = json.loads(METRICS_PATH.read_text(encoding="utf-8"))
+            if metrics.get("sklearn_version") != sklearn.__version__:
+                needs_retrain = True
+        except Exception:
+            needs_retrain = True
+
+    if not needs_retrain:
+        try:
+            bundle = joblib.load(MODEL_PATH)
+            return bundle, metrics  # type: ignore[return-value]
+        except Exception:
+            # Handle scikit-learn/pickle ABI mismatches across Python or library versions
+            needs_retrain = True
+
+    metrics = train_and_save_model()
     bundle = joblib.load(MODEL_PATH)
-    metrics = json.loads(METRICS_PATH.read_text(encoding="utf-8"))
     return bundle, metrics
 
 
