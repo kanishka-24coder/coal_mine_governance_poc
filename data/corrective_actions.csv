@@ -1,0 +1,4 @@
+action_id,mine_name,issue_type,priority,officer,due_date,status,observation
+CA-001,Mine B,Safety,High,Safety Officer,2026-09-06,Open,Safety compliance overdue
+CA-002,Mine B,Environment,High,Environment Officer,2026-09-08,In Progress,Environment compliance overdue
+CA-003,Mine D,Safety,Medium,Mine Manager,2026-09-10,Open,Safety inspection observation

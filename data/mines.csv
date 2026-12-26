@@ -1,0 +1,13 @@
+mine_name,compliance_type,due_date,status,violations,corrective_action
+Mine A,Safety,2026-09-10,Compliant,0,Completed
+Mine A,Environment,2026-09-15,Due Soon,1,In Progress
+Mine A,Labour,2026-09-05,Compliant,0,Completed
+Mine B,Safety,2026-08-25,Overdue,4,Pending
+Mine B,Environment,2026-09-03,Overdue,3,Pending
+Mine B,Labour,2026-09-20,Due Soon,2,In Progress
+Mine C,Safety,2026-09-12,Compliant,0,Completed
+Mine C,Environment,2026-09-18,Compliant,0,Completed
+Mine C,Labour,2026-09-08,Compliant,1,Completed
+Mine D,Safety,2026-09-06,Overdue,2,Pending
+Mine D,Environment,2026-09-20,Due Soon,1,In Progress
+Mine D,Labour,2026-09-25,Compliant,0,Completed
