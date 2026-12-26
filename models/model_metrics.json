@@ -1,0 +1,48 @@
+{
+  "model_type": "RandomForest (Classifier + Regressor)",
+  "data_source": "Synthetic domain-informed historical dataset",
+  "trained_at": "2026-12-26 07:40:07 UTC",
+  "n_samples": 1200,
+  "train_size": 960,
+  "test_size": 240,
+  "random_state": 42,
+  "accuracy": 0.9417,
+  "macro_f1": 0.9301,
+  "mae": 3.01,
+  "r2": 0.9839,
+  "class_order": [
+    "Low",
+    "Medium",
+    "High"
+  ],
+  "confusion_matrix": [
+    [
+      87,
+      3,
+      0
+    ],
+    [
+      1,
+      44,
+      4
+    ],
+    [
+      0,
+      6,
+      95
+    ]
+  ],
+  "class_distribution": {
+    "Low": 450,
+    "Medium": 244,
+    "High": 506
+  },
+  "feature_importances": {
+    "Total Violations": 0.2414,
+    "Overdue Compliance Items": 0.2305,
+    "Due Soon Items": 0.037,
+    "Open High-Priority Actions": 0.135,
+    "Days Since Last Inspection": 0.2758,
+    "Past Safety Incidents": 0.0804
+  }
+}
